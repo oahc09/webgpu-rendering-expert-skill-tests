@@ -1,0 +1,81 @@
+# intent|question
+explain|解释 GPURenderPipeline 的可复用范围
+explain|GPUQueue 是什么
+explain|设备和适配器有什么区别
+explain|commandEncoder 的含义是什么
+explain|WebGPU 的管线缓存原理
+explain|queue 和 device 的关系
+explain|何时获取交换纹理
+explain|如何理解命令缓冲
+explain|何为可见性阶段
+explain|为什么着色器使用不同入口名
+implement|实现纯色三角形
+implement|编写双缓冲的 CPU 写入器
+implement|画一个彩色矩形
+implement|搭建最小画布
+implement|创建立方体索引
+implement|接入窗口缩放回调
+implement|给一个实例化绘制示例
+implement|写一个简单的片元着色器
+implement|添加一盏方向光
+implement|做一个离屏预览
+diagnose|渲染黑屏且帧率下降
+diagnose|怎么诊断阴影突然消失
+diagnose|材质错位但顶点正常
+diagnose|roughness 总为零，颜色正确
+diagnose|管线创建失败，应该看哪个阶段
+diagnose|表面闪烁，深度还是混合
+diagnose|画布不显示模型
+diagnose|绑定资源后报错
+diagnose|后台回来后崩溃
+diagnose|纹理在缩放时出现异常
+optimize|优化粒子场
+optimize|画面正确但帧率下降
+optimize|如何比较两种分辨率的性能
+optimize|首次编译造成卡顿
+optimize|每帧提交耗时偏高
+optimize|如何确认透明通道是瓶颈
+optimize|提高批处理吞吐
+optimize|剔除阶段怎么提速
+optimize|保持画质的降耗办法
+optimize|阴影每帧更新太慢
+design|设计纹理的生命周期
+design|移动端前向和延迟如何选型
+design|如何权衡 MSAA 和带宽
+design|离线材质工具的架构
+design|想要低中高三档方案
+design|如何规划资源池
+design|列出深度效果的备选
+design|不支持浮点过滤时的回退策略
+design|两种排序办法如何取舍
+design|design a transient texture allocator
+migrate|迁移 WebGL2 渲染器
+migrate|移植现有 GLSL 后处理
+migrate|适配旧材质格式
+migrate|替换旧的 framebuffer 接口
+migrate|从 WebGL 的程序对象转过来
+migrate|从WebGL绑定映射到新的资源组
+migrate|跨 API 的状态差异
+migrate|改写已有的 view-projection shader
+migrate|升级旧图形示例
+migrate|port from OpenGL to WebGPU
+retrospect|为上次透明排序问题做复盘
+retrospect|事后分析那次发布
+retrospect|把这次深度问题写成经验
+retrospect|回顾错误传播的经过
+retrospect|为上周编译器问题写事故总结
+retrospect|从材质问题中吸取教训
+retrospect|梳理提交后失效链
+retrospect|整理这次事故时间线
+retrospect|如何防止同一事故复发
+retrospect|postmortem on yesterday's missing meshes
+verify|交付前需要哪些验收证据
+verify|验证提交是否来自同一版本
+verify|测试三角形的清屏对照
+verify|核对驱动版本
+verify|对照两份截图时应该用什么状态
+verify|在第二台机器复测
+verify|明确定义本次通过标准
+verify|帧输出如何取证
+verify|我要做发版前自测
+verify|核验附件摘要

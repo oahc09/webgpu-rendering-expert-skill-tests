@@ -1,2 +1,8 @@
 # webgpu-rendering-expert-skill-tests
-Independent WebGPU rendering expert skill verification and public regression fixtures.
+Public, offline, black-box developer tests for the companion skill. Python 3.11+. Checkout the candidate and this suite independently. Run:
+```sh
+python tests/public.py --candidate-root ../webgpu-rendering-expert-skill
+```
+The suite calls the public CLI in a separate process from a temporary directory with Unicode and spaces, constructs its own receipts and corrupts one property at a time. The public route corpus measures known examples only, not blind generalization, hardware or visual correctness.
+
+The optional Playwright browser check serves **only** the candidate's triangle folder on localhost and compares screenshots for clear-only and draw. Pass a browser executable and an external evidence directory; it never downloads a browser or reads a GPU buffer. Exit 5 means the browser/device cannot run the exercise, not that visuals passed.
