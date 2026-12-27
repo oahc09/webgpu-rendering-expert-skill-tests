@@ -16,7 +16,7 @@ def run():
  thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
  try:
   with sync_playwright() as pw:
-   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),args=(['--enable-unsafe-webgpu','--use-angle=swiftshader','--enable-unsafe-swiftshader'] if a.software else []))
+   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),args=(['--enable-unsafe-webgpu','--use-angle=swiftshader','--use-gl=angle','--in-process-gpu','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'] if a.software else []))
    except Exception as e:return result(5,status='ENV_BLOCKED',reason='browser did not launch: '+str(e).splitlines()[0])
    try:
     page=b.new_page(viewport={'width':520,'height':460},device_scale_factor=1)
