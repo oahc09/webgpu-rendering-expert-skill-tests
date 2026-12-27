@@ -1,0 +1,60 @@
+name: Paired WebGPU browser verification
+on:
+  push:
+    branches: ["feat/foundation-triangle"]
+    paths: [".github/workflows/verify-webgpu.yml", "tests/**", "fixtures/**"]
+permissions:
+  contents: read
+jobs:
+  linux-chrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: suite
+      - uses: actions/checkout@v4
+        with:
+          repository: oahc09/webgpu-rendering-expert-skill
+          ref: 4c3b91cb0845557ac8e73d5a34024e82cb453a1e
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record revisions and browser build
+        run: |
+          set -eu
+          test "$(git -C candidate rev-parse HEAD)" = "4c3b91cb0845557ac8e73d5a34024e82cb453a1e"
+          test "$(git -C suite rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'suite=%s\ncandidate=%s\n' "$GITHUB_SHA" "$(git -C candidate rev-parse HEAD)"
+          command -v google-chrome
+          google-chrome --version
+          mkdir -p evidence
+      - name: Public routes and evidence rejection controls
+        run: python suite/tests/public.py --candidate-root candidate | tee evidence/public.json
+        shell: bash
+      - name: Device negotiation and generation mocks
+        run: node suite/tests/device.mjs candidate
+      - name: Install browser driver and screenshot decoder
+        run: python -m pip install --disable-pip-version-check playwright==1.56.0 Pillow==11.3.0
+      - name: Compile WGSL and submit offscreen (no pixel readback)
+        id: offscreen
+        run: python suite/tests/offscreen.py --candidate-root candidate --browser "$(command -v google-chrome)" | tee evidence/offscreen.json
+        shell: bash
+      - name: Compare actual canvas screenshots (clear vs triangle)
+        if: ${{ !cancelled() && steps.offscreen.outcome != 'skipped' }}
+        run: python suite/tests/browser.py --candidate-root candidate --browser "$(command -v google-chrome)" --software --out evidence | tee evidence/presentation.json
+        shell: bash
+      - name: Save public test receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: webgpu-software-browser-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: warn
