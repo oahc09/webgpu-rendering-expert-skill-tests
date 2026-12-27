@@ -48,7 +48,7 @@ jobs:
         shell: bash
       - name: Compare actual canvas screenshots (clear vs triangle)
         if: ${{ !cancelled() && steps.offscreen.outcome != 'skipped' }}
-        run: python suite/tests/browser.py --candidate-root candidate --browser "$(command -v google-chrome)" --software --out evidence | tee evidence/presentation.json
+        run: xvfb-run -a python suite/tests/browser.py --candidate-root candidate --browser "$(command -v google-chrome)" --software --headed --out evidence | tee evidence/presentation.json
         shell: bash
       - name: Save public test receipts
         if: ${{ !cancelled() }}

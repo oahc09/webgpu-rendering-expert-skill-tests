@@ -1,7 +1,7 @@
 """Optional software-/hardware-labelled visual inspection. Never maps a GPU buffer."""
 import argparse, contextlib, functools, http.server, json, tempfile, threading
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--candidate-root',type=Path,required=True);p.add_argument('--browser',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--software',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--candidate-root',type=Path,required=True);p.add_argument('--browser',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--software',action='store_true');p.add_argument('--headed', action='store_true', help='Use a real compositor window (for example under xvfb-run)');a=p.parse_args()
 try:
  from playwright.sync_api import sync_playwright
  from PIL import Image
@@ -16,7 +16,7 @@ def run():
  thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
  try:
   with sync_playwright() as pw:
-   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),args=(['--enable-unsafe-webgpu','--use-angle=swiftshader','--use-gl=angle','--in-process-gpu','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'] if a.software else []))
+   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),headless=not a.headed,args=(['--enable-unsafe-webgpu','--use-angle=swiftshader','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'] if a.software else []))
    except Exception as e:return result(5,status='ENV_BLOCKED',reason='browser did not launch: '+str(e).splitlines()[0])
    try:
     page=b.new_page(viewport={'width':520,'height':460},device_scale_factor=1)
@@ -31,7 +31,7 @@ def run():
       im=im.convert('RGB');values[key]={'center':im.getpixel((192,128)),'corner':im.getpixel((4,4))}
     c,t=values['clear'],values['triangle']
     ok=c['center']==c['corner']==t['corner'] and t['center'][0]>180 and t['center'][0]>t['center'][2]+110
-    return result(0 if ok else 1,status='PASS' if ok else 'FAIL',pixels=values,browser=b.version,softwareRequested=a.software,physicalGPU='NOT_VERIFIED')
+    return result(0 if ok else 1,status='PASS' if ok else 'FAIL',pixels=values,browser=b.version,headed=a.headed,softwareRequested=a.software,physicalGPU='NOT_VERIFIED')
    finally:b.close()
  finally:server.shutdown();server.server_close()
 raise SystemExit(run())
