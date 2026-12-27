@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "skill/tools/registry/timing.py",
+    "--observation",
+    "cpu-submit",
+    "--claim",
+    "gpu-pass-ms",
+    "--ms",
+    "0.2"
+  ],
+  "exit": 1,
+  "output": {
+    "status": "FAIL",
+    "scope": "measurement label only",
+    "actual": "cpu-submit",
+    "claim": "gpu-pass-ms",
+    "value": 0.2
+  },
+  "expectedExit": 1,
+  "meaning": "executed observation"
+}

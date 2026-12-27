@@ -1,0 +1,34 @@
+{
+  "command": [
+    "python3",
+    "suite/tests/public.py",
+    "--candidate-root",
+    "skill"
+  ],
+  "exit": 0,
+  "output": {
+    "publicRoutes": {
+      "explain": 10,
+      "implement": 10,
+      "diagnose": 10,
+      "optimize": 10,
+      "design": 10,
+      "migrate": 10,
+      "retrospect": 10,
+      "verify": 10
+    },
+    "correct": 80,
+    "hardRuleLinks": 80,
+    "mixedSignals": "PASS",
+    "unknown": "NO_MATCH",
+    "index": "PASS",
+    "receiptControls": {
+      "valid": 1,
+      "rejected": 5
+    },
+    "runtime": "3.12.16",
+    "hardware": "NOT_RUN"
+  },
+  "expectedExit": 0,
+  "meaning": "executed observation"
+}

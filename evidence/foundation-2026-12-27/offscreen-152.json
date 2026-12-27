@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "suite/tests/offscreen.py",
+    "--candidate-root",
+    "skill",
+    "--browser",
+    "browser-runtime/chromium"
+  ],
+  "exit": 0,
+  "output": {
+    "status": "PASS",
+    "validationError": null,
+    "drawCalls": 1,
+    "vertices": 3,
+    "physicalGPU": "NOT_VERIFIED",
+    "pixels": "NOT_READ",
+    "presentation": "NOT_RUN",
+    "adapter": "",
+    "browser": "152.0.7977.0"
+  },
+  "expectedExit": 0,
+  "meaning": "executed observation"
+}

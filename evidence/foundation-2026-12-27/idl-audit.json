@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "developer-tools/snapshot.mjs",
+    "audit",
+    "reference.idl",
+    "skill/registry/webgpu_api.json"
+  ],
+  "exit": 0,
+  "output": {
+    "status": "PASS",
+    "changed": [],
+    "declarations": 207,
+    "sourceMatches": true
+  },
+  "expectedExit": 0,
+  "meaning": "executed observation"
+}
