@@ -1,0 +1,57 @@
+{
+  "runId": "foundation-2026-12-27",
+  "candidate": "4c3b91cb0845557ac8e73d5a34024e82cb453a1e",
+  "suiteCommit": "60d8aafdd159a9c2b497ad5dde77c2c970c78817",
+  "environment": "cloud-linux-software-only",
+  "scope": "eight public engineering observations; not physical GPU, screenshots, cross-vendor or release acceptance",
+  "cases": [
+    {
+      "id": "public",
+      "artifact": "public.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "3092144c7d2eb949076859c58a68d56c865ea09c3fc7ad8f9d6dbe2351f49f70"
+    },
+    {
+      "id": "generation",
+      "artifact": "generation.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "9be2a668313d3882a6f579a39e11f23a7a1cccc4c9d81d2167cb4e56d118305b"
+    },
+    {
+      "id": "idl-audit",
+      "artifact": "idl-audit.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "d79250d6fe80475320f660bee4e8182bc41669c8e6ff280e9e6c40ee4f8a9c45"
+    },
+    {
+      "id": "idl-removed",
+      "artifact": "idl-removed.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "61396cb0f2c37bc8cb9fcf73b2871a1d9306f62dd09c3eb325d5ef0dfb0a4db8"
+    },
+    {
+      "id": "timing-incorrect",
+      "artifact": "timing-incorrect.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "1cfdc55c36886c867dc5b68668833cde6d6b8ebc1409488147ecf6165913ed81"
+    },
+    {
+      "id": "offscreen-152",
+      "artifact": "offscreen-152.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "77ceb4d747f5071758e626805dd95134e2d794fea22a5f6f21f1b8c3430c2783"
+    },
+    {
+      "id": "canvas-152",
+      "artifact": "canvas-152.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "ad3973916d7a8da01abcdc3b3be0787b194b1cef67ca70e3dde83c7b03b36a4a"
+    },
+    {
+      "id": "canvas-143",
+      "artifact": "canvas-143.json",
+      "environment": "cloud-linux-software-only",
+      "sha256": "71640d0c15750d045e60160aeb88baf1acd2518db5e484adbd8cba8622b86a6c"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "developer-tools/snapshot.mjs",
+    "audit",
+    "reference.idl",
+    "mutated-index.json"
+  ],
+  "exit": 1,
+  "output": {
+    "status": "FAIL",
+    "changed": [
+      "interface GPUQueue"
+    ],
+    "declarations": 207,
+    "sourceMatches": true
+  },
+  "expectedExit": 1,
+  "meaning": "executed observation"
+}

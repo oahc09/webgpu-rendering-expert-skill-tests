@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "suite/tests/device.mjs",
+    "skill"
+  ],
+  "exit": 0,
+  "output": "PASS: capability, limit direction, optional omission, generation ownership; mock CPU scope only.",
+  "expectedExit": 0,
+  "meaning": "executed observation"
+}

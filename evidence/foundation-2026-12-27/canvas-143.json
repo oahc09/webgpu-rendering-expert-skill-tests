@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "suite/tests/browser.py",
+    "--candidate-root",
+    "skill",
+    "--browser",
+    "browser143/chromium",
+    "--out",
+    "visual-143",
+    "--software"
+  ],
+  "exit": 1,
+  "output": {
+    "status": "FAIL",
+    "reason": "FAIL: submit: Instance dropped in popErrorScope"
+  },
+  "expectedExit": null,
+  "meaning": "unsatisfied visible-frame gate; diagnostic only"
+}
