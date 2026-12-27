@@ -16,7 +16,9 @@ def run():
  thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
  try:
   with sync_playwright() as pw:
-   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),headless=not a.headed,args=(['--enable-unsafe-webgpu','--use-angle=swiftshader','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'] if a.software else []))
+   # Match Chromium's VULKAN_SWIFTSHADER pixel-test mode: both Dawn and compositor use software Vulkan.
+   # https://chromium.googlesource.com/chromium/src/+/main/content/test/gpu/gpu_tests/pixel_test_pages.py
+   try: b=pw.chromium.launch(executable_path=str(a.browser.resolve()),headless=not a.headed,args=(['--enable-features=Vulkan','--use-angle=swiftshader','--use-vulkan=swiftshader','--use-webgpu-adapter=swiftshader','--disable-vulkan-surface','--enable-unsafe-webgpu'] if a.software else []))
    except Exception as e:return result(5,status='ENV_BLOCKED',reason='browser did not launch: '+str(e).splitlines()[0])
    try:
     page=b.new_page(viewport={'width':520,'height':460},device_scale_factor=1)
